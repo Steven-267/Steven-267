@@ -1,0 +1,37 @@
+<a href="https://steven-267.github.io/My_Blog/"><img src="./assets/horizon.svg" width="100%" alt="Steven · Backend Engineer · Think Different. Code Better."></a>
+
+<p align="center">
+  <a href="https://steven-267.github.io/My_Blog/"><strong>技术博客</strong></a>　·　
+  <a href="https://github.com/search?q=is%3Apr+is%3Apublic+author%3ASteven-267+-user%3ASteven-267+is%3Amerged&amp;type=pullrequests">已合并的 PR</a>　·　
+  <a href="https://github.com/Steven-267?tab=repositories&amp;type=source">个人仓库</a>
+</p>
+
+你好，我是 **Steven**。平时用 Java 写后端，用 Vue 做界面。我喜欢拆解日常开发里的问题，比如聊天回复怎样逐字显示、消息队列该用推还是拉，再把答案写进博客。
+
+<img src="https://skillicons.dev/icons?i=java,spring,mysql,redis,ts,vue,docker,git&amp;theme=dark" alt="Java, Spring, MySQL, Redis, TypeScript, Vue, Docker, Git" width="336">
+
+## Open source · 开源贡献
+
+[![外部公开 PR 总数、已合并数量和过去一年的每周 GitHub 贡献](./assets/activity.svg)](https://github.com/search?q=is%3Apr+is%3Apublic+author%3ASteven-267+-user%3ASteven-267&type=pullrequests)
+
+**[redis/ioredis #2354](https://github.com/redis/ioredis/pull/2354) · Fixed a missing command name in `callBuffer`**
+
+开启自动管线后，调用 `callBuffer('get', 'wizard')` 会把键名 `wizard` 当成命令发给 Redis。我修复了命令名丢失的问题，并补上回归测试。修复已随 [ioredis v6.2.0](https://github.com/redis/ioredis/releases/tag/v6.2.0) 发布。
+
+## Projects · 个人项目
+
+| 项目 | 我做了什么 |
+| --- | --- |
+| [AIHub](https://github.com/Steven-267/Steven267_AIHub) | 用 Spring AI 搭建旅行助手，接入高德地图，支持查天气、找周边地点和规划路线。 |
+| [Chat Portal](https://github.com/Steven-267/spring-ai-protal) | 用 Vue 3 实现流式聊天界面，支持在预览 PDF 的同时针对文档提问。 |
+| [Tech Blog](https://steven-267.github.io/My_Blog/) | 用 VuePress 整理后端开发笔记和算法题解，通过 GitHub Pages 发布。[查看源码](https://github.com/Steven-267/My_Blog) |
+
+## Writing · 文章精选
+
+- [流式输出怎么选？SSE、WebSocket、gRPC 和 HTTP 分块传输](https://steven-267.github.io/My_Blog/tech/教程/流式输出模式怎么选：SSE、WebSocket、gRPC和Chunked一次讲清楚.html)
+- [RAG 里的文档该怎么切？从固定长度到父子分块](https://steven-267.github.io/My_Blog/tech/教程/RAG分块策略怎么选：从固定长度到父子分块.html)
+- [消息队列的消费者该等推送，还是主动拉取？](https://steven-267.github.io/My_Blog/tech/场景/mq消费方式.html)
+
+[阅读更多文章 →](https://steven-267.github.io/My_Blog/)
+
+<img src="https://komarev.com/ghpvc/?username=Steven-267&amp;label=Profile%20views&amp;color=286373&amp;style=flat" alt="Profile views">

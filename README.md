@@ -14,9 +14,13 @@
 
 [![外部公开 PR 总数、已合并数量和过去一年的每周 GitHub 贡献](./assets/activity.svg)](https://github.com/search?q=is%3Apr+is%3Apublic+author%3ASteven-267+-user%3ASteven-267&type=pullrequests)
 
-**[redis/ioredis #2354](https://github.com/redis/ioredis/pull/2354) · Fixed a missing command name in `callBuffer`**
+**[AntV L7 #3016](https://github.com/antvis/L7/pull/3016) · 为不兼容的瓦片图层添加警告**
 
-开启自动管线后，调用 `callBuffer('get', 'wizard')` 会把键名 `wizard` 当成命令发给 Redis。我修复了命令名丢失的问题，并补上回归测试。修复已随 [ioredis v6.2.0](https://github.com/redis/ioredis/releases/tag/v6.2.0) 发布。
+在笛卡尔坐标视图中添加瓦片图层时，[图层是空的，控制台也没有提示](https://github.com/antvis/L7/issues/3011)。现在 L7 会指出图层类型和 ID，并提示改用经纬度视图。我为栅格、矢量和地形瓦片分别补了回归测试，改动已合入 `v3` 分支。
+
+**[ioredis #2354](https://github.com/redis/ioredis/pull/2354) · 修复 `callBuffer` 丢失命令名的问题**
+
+开启自动管线后，调用 `callBuffer('get', 'wizard')` 会把键名 `wizard` 当成命令发给 Redis。我修复了这个问题，并补上回归测试。修复已随 [ioredis v6.2.0](https://github.com/redis/ioredis/releases/tag/v6.2.0) 发布。
 
 ## Projects · 个人项目
 

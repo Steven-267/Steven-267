@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="164" viewBox="0 0 1200 164" role="img">
-  <title>46 public pull requests to other accounts, 5 merged. 146 contributions in the past year.</title>
+  <title>55 public pull requests to other accounts, 6 merged. 164 contributions in the past year.</title>
   <defs>
     <linearGradient id="dawn" x2="0" y2="1">
       <stop stop-color="#ffdb97"/>
@@ -9,11 +9,11 @@
   <rect width="1200" height="164" fill="#0b2337" rx="22"/>
   <path d="M216 40v84 M390 40v84" stroke="#315265" stroke-width="2"/>
   <g fill="#fff5df" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
-    <text x="46" y="79" font-size="54" font-weight="700">46</text>
+    <text x="46" y="79" font-size="54" font-weight="700">55</text>
     <text x="46" y="119" font-size="24" fill="#bdd4dd">External PRs</text>
-    <text x="254" y="79" font-size="54" font-weight="700">5</text>
+    <text x="254" y="79" font-size="54" font-weight="700">6</text>
     <text x="254" y="119" font-size="24" fill="#bdd4dd">Merged</text>
-    <text x="428" y="79" font-size="54" font-weight="700">146</text>
+    <text x="428" y="79" font-size="54" font-weight="700">164</text>
     <text x="428" y="119" font-size="24" fill="#bdd4dd">Contributions · 1y</text>
   </g>
   <g>
@@ -29,13 +29,13 @@
     <rect x="752.5" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="761.7" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="770.9" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
-    <rect x="780.0" y="79" width="6" height="41" rx="3" fill="url(#dawn)"/>
+    <rect x="780.0" y="82" width="6" height="38" rx="3" fill="url(#dawn)"/>
     <rect x="789.2" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="798.4" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="807.5" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
-    <rect x="816.7" y="98" width="6" height="22" rx="3" fill="url(#dawn)"/>
-    <rect x="825.9" y="100" width="6" height="20" rx="3" fill="url(#dawn)"/>
-    <rect x="835.1" y="94" width="6" height="26" rx="3" fill="url(#dawn)"/>
+    <rect x="816.7" y="100" width="6" height="20" rx="3" fill="url(#dawn)"/>
+    <rect x="825.9" y="101" width="6" height="19" rx="3" fill="url(#dawn)"/>
+    <rect x="835.1" y="95" width="6" height="25" rx="3" fill="url(#dawn)"/>
     <rect x="844.2" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="853.4" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="862.6" y="115" width="6" height="5" rx="3" fill="#2b495b"/>

@@ -16,6 +16,7 @@
 
 ### 已合并的贡献
 
+- [AntV G6 #7722](https://github.com/antvis/G6/pull/7722) · 统一按键记录的大小写，解决先松开 Shift 时快捷键状态残留的问题。
 - [Radix UI #4364](https://github.com/radix-ui/primitives/pull/4364) · 窗口失焦时关闭悬停触发的提示框。
 - [腾讯 TDesign #7168](https://github.com/Tencent/tdesign-vue-next/pull/7168) · 修复用方向键导航后按回车无法选中选项的问题。
 - [腾讯 Cherry Markdown #2028](https://github.com/Tencent/cherry-markdown/pull/2028) · 在渲染首个公式前预加载 MathJax 扩展。
@@ -28,13 +29,11 @@
 
 开启自动管线后，调用 `callBuffer('get', 'wizard')` 会把键名 `wizard` 当成命令发给 Redis。我修复了这个问题，并补上回归测试。修复已随 [ioredis v6.2.0](https://github.com/redis/ioredis/releases/tag/v6.2.0) 发布。
 
-### 近期贡献 · 审核中
+### 正在评审的修复
 
-- [AntV G6 #7722](https://github.com/antvis/G6/pull/7722) · 修复 Shift 按下和松开顺序不同导致快捷键状态残留的问题。12 项相关单测通过。
-- [Google Fonts gftools #1259](https://github.com/googlefonts/gftools/pull/1259) · 修正可变字体 `ital` 轴映射，使斜体实例使用正确坐标。228 项测试通过，排除了 4 项 GitHub API 测试。
-- [Netflix Spectator #1363](https://github.com/Netflix/spectator/pull/1363) · 修复输入值 15 被归入上界 21 的直方图边界问题。分桶专项测试通过。
-
-以上 PR 目前均为开放状态，等待维护者审核。
+- [Google Jimfs #553](https://github.com/google/jimfs/pull/553) · 非阻塞通道暂时写不进数据时，`transferTo` 返回已写入的字节数，避免循环空转。
+- [AntV util #141](https://github.com/antvis/util/pull/141) · 两个细长图形的边界交了四次，为什么程序还会判定它们分离？[看交点和测试对比](https://github.com/antvis/util/pull/141#issuecomment-7900743184)。
+- [Google Fonts Diffenator2 #186](https://github.com/googlefonts/diffenator2/pull/186) · 切换对比字体时保留用户词表里的嵌套标记，在 Chromium、Firefox 和 WebKit 上验证。
 
 ## Projects · 个人项目
 
@@ -46,8 +45,8 @@
 
 ## Writing · 文章精选
 
+- [夹角只有 1.15°，为什么四个交点全漏了？](https://steven-267.github.io/My_Blog/tech/实践/shallow-crossings.html)
 - [输入 15，为什么进了上界为 21 的直方图桶？](https://steven-267.github.io/My_Blog/tech/实践/percentile-bucket-boundary.html)
-
 - [流式输出怎么选？SSE、WebSocket、gRPC 和 HTTP 分块传输](https://steven-267.github.io/My_Blog/tech/教程/流式输出模式怎么选：SSE、WebSocket、gRPC和Chunked一次讲清楚.html)
 - [RAG 里的文档该怎么切？从固定长度到父子分块](https://steven-267.github.io/My_Blog/tech/教程/RAG分块策略怎么选：从固定长度到父子分块.html)
 - [消息队列的消费者该等推送，还是主动拉取？](https://steven-267.github.io/My_Blog/tech/场景/mq消费方式.html)

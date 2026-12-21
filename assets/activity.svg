@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="164" viewBox="0 0 1200 164" role="img">
-  <title>80 public pull requests to other accounts, 6 merged. 214 contributions in the past year.</title>
+  <title>80 public pull requests to other accounts, 7 merged. 217 contributions in the past year.</title>
   <defs>
     <linearGradient id="dawn" x2="0" y2="1">
       <stop stop-color="#ffdb97"/>
@@ -11,9 +11,9 @@
   <g fill="#fff5df" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
     <text x="46" y="79" font-size="54" font-weight="700">80</text>
     <text x="46" y="119" font-size="24" fill="#bdd4dd">External PRs</text>
-    <text x="254" y="79" font-size="54" font-weight="700">6</text>
+    <text x="254" y="79" font-size="54" font-weight="700">7</text>
     <text x="254" y="119" font-size="24" fill="#bdd4dd">Merged</text>
-    <text x="428" y="79" font-size="54" font-weight="700">214</text>
+    <text x="428" y="79" font-size="54" font-weight="700">217</text>
     <text x="428" y="119" font-size="24" fill="#bdd4dd">Contributions · 1y</text>
   </g>
   <g>
@@ -69,6 +69,6 @@
     <rect x="1119.3" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="1128.5" y="115" width="6" height="5" rx="3" fill="#2b495b"/>
     <rect x="1137.7" y="38" width="6" height="82" rx="3" fill="url(#dawn)"/>
-    <rect x="1146.8" y="72" width="6" height="48" rx="3" fill="url(#dawn)"/>
+    <rect x="1146.8" y="70" width="6" height="50" rx="3" fill="url(#dawn)"/>
   </g>
 </svg>

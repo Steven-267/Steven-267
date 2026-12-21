@@ -16,6 +16,7 @@
 
 ### 已合并的贡献
 
+- [Netflix Spectator #1363](https://github.com/Netflix/spectator/pull/1363) · 修复百分位直方图的分桶边界，输入 15 会落在上界 16，避免误入上界 21 的桶。[调试记录](https://steven-267.github.io/My_Blog/tech/实践/percentile-bucket-boundary.html)
 - [AntV G6 #7722](https://github.com/antvis/G6/pull/7722) · 统一按键记录的大小写，解决先松开 Shift 时快捷键状态残留的问题。
 - [Radix UI #4364](https://github.com/radix-ui/primitives/pull/4364) · 窗口失焦时关闭悬停触发的提示框。
 - [腾讯 TDesign #7168](https://github.com/Tencent/tdesign-vue-next/pull/7168) · 修复用方向键导航后按回车无法选中选项的问题。

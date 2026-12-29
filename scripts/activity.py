@@ -46,35 +46,36 @@ def chart(total, merged, calendar):
     maximum = max(1, max(weeks))
     bars = []
     for index, count in enumerate(weeks):
-        x = 670 + index * 486 / len(weeks)
-        height = round(77 * sqrt(count / maximum)) + 5
+        x = 488 + index * 674 / len(weeks)
+        height = round(66 * sqrt(count / maximum)) + 4
         fill = "#2b495b" if not count else "url(#dawn)"
         bars.append(
-            f'    <rect x="{x:.1f}" y="{120-height}" width="6" height="{height}" '
-            f'rx="3" fill="{fill}"/>'
+            f'    <rect x="{x:.1f}" y="{133-height}" width="8" height="{height}" '
+            f'rx="4" fill="{fill}"/>'
         )
     columns = []
     for x, value, label in (
         (46, total, "External PRs"),
-        (254, merged, "Merged"),
-        (428, yearly, "Contributions · 1y"),
+        (282, merged, "Merged"),
     ):
         columns.append(
-            f'    <text x="{x}" y="79" font-size="54" font-weight="700">{value:,}</text>\n'
-            f'    <text x="{x}" y="119" font-size="24" fill="#bdd4dd">{label}</text>'
+            f'    <text x="{x}" y="90" font-size="64" font-weight="700">{value:,}</text>\n'
+            f'    <text x="{x}" y="132" font-size="27" fill="#bdd4dd">{label}</text>'
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="164" viewBox="0 0 1200 164" role="img">
-  <title>{total} public pull requests to other accounts, {merged} merged. {yearly} contributions in the past year.</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img">
+  <title>{total} public pull requests to other accounts, {merged} merged. Weekly contributions over the past year.</title>
   <defs>
     <linearGradient id="dawn" x2="0" y2="1">
       <stop stop-color="#ffdb97"/>
       <stop offset="1" stop-color="#f28a65"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="164" fill="#0b2337" rx="22"/>
-  <path d="M216 40v84 M390 40v84" stroke="#315265" stroke-width="2"/>
+  <rect width="1200" height="176" fill="#0b2337" rx="22"/>
+  <path d="M238 38v100 M438 38v100" stroke="#315265" stroke-width="2"/>
   <g fill="#fff5df" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
 {chr(10).join(columns)}
+    <text x="488" y="47" font-size="26" fill="#bdd4dd">Weekly contributions</text>
+    <text x="1156" y="47" font-size="24" text-anchor="end" fill="#bdd4dd">Past year</text>
   </g>
   <g>
 {chr(10).join(bars)}

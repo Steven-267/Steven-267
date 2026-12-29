@@ -2,92 +2,70 @@
 
 import json
 import subprocess
-from math import sqrt
 from pathlib import Path
 
 USER = "Steven-267"
 ASSET = Path(__file__).resolve().parents[1] / "assets" / "activity.svg"
-CALENDAR = """
-query Calendar($login: String!) {
-  user(login: $login) {
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { contributionCount } }
-      }
-    }
-  }
-}
-"""
 
 
-def github(*args):
-    return json.loads(subprocess.check_output(["gh", "api", *args]))
-
-
-def count_prs(extra=""):
+def search(extra="", page=1, size=1):
     query = f"is:pr is:public author:{USER} -user:{USER} {extra}".strip()
-    result = github("--method", "GET", "search/issues", "-f", f"q={query}", "-F", "per_page=1")
+    result = json.loads(subprocess.check_output([
+        "gh", "api", "--method", "GET", "search/issues",
+        "-f", f"q={query}", "-F", f"per_page={size}", "-F", f"page={page}",
+    ]))
     if result["incomplete_results"]:
         raise RuntimeError("GitHub 搜索未完成，保留原图")
-    return result["total_count"]
+    return result
 
 
-def chart(total, merged, calendar):
-    yearly = calendar["totalContributions"]
-    weeks = [
-        sum(day["contributionCount"] for day in week["contributionDays"])
-        for week in calendar["weeks"]
-    ]
-    if not weeks or sum(weeks) != yearly or not 0 <= merged <= total:
+def merged_stats():
+    # 同一仓库可以有多个已合并的 PR，按仓库地址去重。
+    rows = {}
+    page = 1
+    while True:
+        result = search("is:merged", page, 100)
+        rows.update((pr["id"], pr["repository_url"]) for pr in result["items"])
+        if len(rows) == result["total_count"]:
+            return len(rows), len(set(rows.values()))
+        if len(result["items"]) < 100 or page >= 10:
+            raise RuntimeError("合并记录不完整，保留原图")
+        page += 1
+
+
+def chart(total, merged, projects):
+    if not 0 <= projects <= merged <= total:
         raise ValueError("统计不一致，保留原图")
-
-    # 每根柱代表一周。平方根缩放让较少的活动也可见。
-    maximum = max(1, max(weeks))
-    bars = []
-    for index, count in enumerate(weeks):
-        x = 488 + index * 674 / len(weeks)
-        height = round(66 * sqrt(count / maximum)) + 4
-        fill = "#2b495b" if not count else "url(#dawn)"
-        bars.append(
-            f'    <rect x="{x:.1f}" y="{133-height}" width="8" height="{height}" '
-            f'rx="4" fill="{fill}"/>'
-        )
     columns = []
-    for x, value, label in (
-        (46, total, "External PRs"),
-        (282, merged, "Merged"),
+    for x, value, label, color in (
+        (150, merged, "Merged PRs", "#ffcd8e"),
+        (450, projects, "Repos with merges", "#fff5df"),
+        (750, total, "External PRs", "#fff5df"),
     ):
         columns.append(
-            f'    <text x="{x}" y="90" font-size="64" font-weight="700">{value:,}</text>\n'
-            f'    <text x="{x}" y="132" font-size="27" fill="#bdd4dd">{label}</text>'
+            f'    <text x="{x}" y="77" font-size="62" font-weight="700" fill="{color}">{value:,}</text>\n'
+            f'    <text x="{x}" y="121" font-size="28" fill="#c6dce3">{label}</text>'
         )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img">
-  <title>{total} public pull requests to other accounts, {merged} merged. Weekly contributions over the past year.</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="156" viewBox="0 0 900 156" role="img">
+  <title>{merged} merged PRs across {projects} repositories, {total} external PRs in total.</title>
   <defs>
-    <linearGradient id="dawn" x2="0" y2="1">
-      <stop stop-color="#ffdb97"/>
-      <stop offset="1" stop-color="#f28a65"/>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#10273c"/>
+      <stop offset="1" stop-color="#17475a"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="176" fill="#0b2337" rx="22"/>
-  <path d="M238 38v100 M438 38v100" stroke="#315265" stroke-width="2"/>
-  <g fill="#fff5df" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="900" height="156" fill="url(#sky)" rx="18"/>
+  <path d="M300 32v92 M600 32v92" stroke="#426477" stroke-width="1.5"/>
+  <g text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
 {chr(10).join(columns)}
-    <text x="488" y="47" font-size="26" fill="#bdd4dd">Weekly contributions</text>
-    <text x="1156" y="47" font-size="24" text-anchor="end" fill="#bdd4dd">Past year</text>
-  </g>
-  <g>
-{chr(10).join(bars)}
   </g>
 </svg>
 """
 
 
 def main():
-    data = github("graphql", "-f", f"query={CALENDAR}", "-f", f"login={USER}")
-    calendar = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    svg = chart(count_prs(), count_prs("is:merged"), calendar)
+    merged, projects = merged_stats()
+    svg = chart(search()["total_count"], merged, projects)
     ASSET.write_text(svg, encoding="utf-8")
 
 

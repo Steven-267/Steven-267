@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="156" viewBox="0 0 900 156" role="img">
-  <title>13 merged PRs across 12 repositories, 87 external PRs in total.</title>
+  <title>14 merged PRs across 13 repositories.</title>
   <defs>
     <linearGradient id="sky" x2="1" y2="1">
       <stop stop-color="#10273c"/>
@@ -7,13 +7,11 @@
     </linearGradient>
   </defs>
   <rect width="900" height="156" fill="url(#sky)" rx="18"/>
-  <path d="M300 32v92 M600 32v92" stroke="#426477" stroke-width="1.5"/>
+  <path d="M450 32v92" stroke="#426477" stroke-width="1.5"/>
   <g text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
-    <text x="150" y="77" font-size="62" font-weight="700" fill="#ffcd8e">13</text>
-    <text x="150" y="121" font-size="28" fill="#c6dce3">Merged PRs</text>
-    <text x="450" y="77" font-size="62" font-weight="700" fill="#fff5df">12</text>
-    <text x="450" y="121" font-size="28" fill="#c6dce3">Repos with merges</text>
-    <text x="750" y="77" font-size="62" font-weight="700" fill="#fff5df">87</text>
-    <text x="750" y="121" font-size="28" fill="#c6dce3">External PRs</text>
+    <text x="225" y="77" font-size="62" font-weight="700" fill="#ffcd8e">14</text>
+    <text x="225" y="121" font-size="32" fill="#c6dce3">Merged PRs</text>
+    <text x="675" y="77" font-size="62" font-weight="700" fill="#fff5df">13</text>
+    <text x="675" y="121" font-size="32" fill="#c6dce3">Repos with merges</text>
   </g>
 </svg>

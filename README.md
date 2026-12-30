@@ -11,7 +11,7 @@ Hi, I’m **Steven**. I build backend services with Java and Spring Boot. When I
 
 ## Open source · 开源贡献
 
-[![Merged pull requests, repositories with merged contributions and total public pull requests to other accounts](./assets/activity.svg)](https://github.com/search?q=is%3Apr+is%3Apublic+author%3ASteven-267+-user%3ASteven-267&type=pullrequests)
+[![Merged pull requests and repositories with merges](./assets/activity.svg)](https://github.com/search?q=is%3Apr+is%3Apublic+author%3ASteven-267+-user%3ASteven-267+is%3Amerged&type=pullrequests)
 
 | Merged fix | Reproduce the bug · 复现与修复 |
 | --- | --- |
